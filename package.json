@@ -1,0 +1,25 @@
+{
+  "name": "week9-data-hub",
+  "version": "1.0.0",
+  "description": "Week 9 fullstack internship project: a REST API blog server built with Node.js and Express.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "dev:watch": "node --watch server.js",
+    "start": "node server.js",
+    "test": "node tests/api.test.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "rest-api",
+    "backend",
+    "week9"
+  ],
+  "author": "Intern Project",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
