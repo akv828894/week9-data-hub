@@ -145,6 +145,69 @@ const checks = [
       assert.equal(json.user.username, 'aman.dev');
     },
   },
+  {
+    name: 'GET /posts/:id returns 404 for an unknown post',
+    run: async () => {
+      const { response, json } = await request('/posts/missing-post-id');
+
+      assert.equal(response.status, 404);
+      assert.equal(json.message, 'Post not found');
+    },
+  },
+  {
+    name: 'POST /posts rejects invalid payloads',
+    run: async () => {
+      const { response, json } = await request('/posts', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: '',
+          content: '',
+        }),
+      });
+
+      assert.equal(response.status, 400);
+      assert.equal(json.message, 'Unable to create post');
+      assert.deepEqual(json.details, ['title is required', 'content is required']);
+    },
+  },
+  {
+    name: 'PUT /posts/:id rejects an empty update payload',
+    run: async () => {
+      const createResult = await request('/posts', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: 'Needs Update',
+          content: 'This post exists before the update check.',
+          author: 'Verifier',
+        }),
+      });
+
+      const { response, json } = await request(`/posts/${createResult.json.data.id}`, {
+        method: 'PUT',
+        body: JSON.stringify({}),
+      });
+
+      assert.equal(response.status, 400);
+      assert.equal(json.message, 'Unable to update post');
+      assert.deepEqual(json.details, ['at least one field is required']);
+    },
+  },
+  {
+    name: 'POST /posts rejects malformed JSON',
+    run: async () => {
+      const response = await fetch(`${baseUrl}/posts`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: '{"title":"Broken JSON"',
+      });
+      const json = await response.json();
+
+      assert.equal(response.status, 400);
+      assert.equal(json.message, 'Invalid JSON payload');
+    },
+  },
 ];
 
 async function main() {

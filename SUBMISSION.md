@@ -14,9 +14,16 @@
 - 3-minute demo video
 - Google Form submission
 
+## GitHub Push
+
+- Create an empty GitHub repository named `week9-data-hub`
+- The local `origin` remote already points to `https://github.com/akv828894/week9-data-hub.git`
+- Push with `git push -u origin main`
+
 ## Demo Proof Points
 
 - Show the server running on port `5000`
+- Import `The-Data-Hub.postman_collection.json` if you want the requests ready-made
 - Create a post with `POST /posts`
 - Show the saved post with `GET /posts`
 - Delete the same post with `DELETE /posts/:id`
